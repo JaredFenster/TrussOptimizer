@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Truss Editor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="toolbar">
+      <h1>Truss</h1>
+      <div class="stack">
+        <button data-tool="select" class="tool active">Select</button>
+        <button data-tool="hand" class="tool">Hand</button>
+        <button data-tool="member" class="tool">Member</button>
+        <button data-tool="support" class="tool">Support</button>
+        <button data-tool="load" class="tool">Load</button>
+        <button data-tool="eraser" class="tool">Eraser</button>
+        <button data-tool="measure" class="tool">Measure</button>
+        <button data-tool="refLine" class="tool">Ref Line</button>
+      </div>
+      <div class="block">
+        <label>Support type</label>
+        <select id="supportType">
+          <option value="pin">Pin (Ux, Uy fixed)</option>
+          <option value="roller">Roller X (Uy fixed)</option>
+          <option value="rollerY">Roller Y (Ux fixed)</option>
+        </select>
+      </div>
+      <div class="block">
+        <label>E [N/mm^2]</label>
+        <input id="eModulus" type="number" value="210000" />
+        <label>A [mm^2]</label>
+        <input id="area" type="number" value="1000" />
+      </div>
+      <div class="block">
+        <label>Load editor [N]</label>
+        <input id="loadFx" type="number" value="0" step="100" placeholder="Fx" />
+        <input id="loadFy" type="number" value="0" step="100" placeholder="Fy" />
+        <button id="applyLoadBtn">Apply To Selected Node</button>
+        <button id="clearLoadBtn">Delete Load From Selected Node</button>
+      </div>
+      <div class="block">
+        <button id="solveBtn">Solve</button>
+        <button id="zoomFitBtn">Zoom to Fit</button>
+      </div>
+      <div class="block">
+        <button id="undoBtn">Undo</button>
+        <button id="redoBtn">Redo</button>
+        <button id="deleteBtn">Delete Selected</button>
+        <button id="lockNodeBtn">Lock/Unlock Node</button>
+        <button id="lockXBtn">Lock X (slide Y)</button>
+      </div>
+      <div class="block">
+        <button id="mirrorRightBtn">Mirror Right</button>
+        <button id="mirrorTopBtn">Mirror Top</button>
+        <button id="flipLoadsBtn">Flip Loads</button>
+        <button id="triangulateBtn">Triangulate</button>
+      </div>
+      <div class="block">
+        <label>Optimizer</label>
+        <input id="optSeconds" type="number" value="6" min="1" step="1" placeholder="Time (s)" />
+        <input id="optMaxMemberLoad" type="number" value="12000" min="1" step="1000" placeholder="Max member load (N)" />
+        <button id="optimizeBtn">Optimize</button>
+      </div>
+      <div class="block">
+        <label>Member length lock [m]</label>
+        <input id="maxMemberLength" type="number" value="5" min="0.001" step="0.1" placeholder="Max member length" />
+        <button id="toggleMaxMemberLengthBtn">Lock Max Member Length</button>
+      </div>
+      <div class="block">
+        <button id="clearBtn">Clear</button>
+        <button id="saveJsonBtn">Save JSON</button>
+        <button id="openJsonBtn">Open JSON</button>
+        <input id="openJsonInput" type="file" accept="application/json,.json" hidden />
+      </div>
+      <div class="block">
+        <button id="exportDxfBtn">Export DXF</button>
+        <button id="exportSvgBtn">Export SVG</button>
+        <button id="importDxfBtn">Import DXF</button>
+        <input id="importDxfInput" type="file" accept=".dxf" hidden />
+      </div>
+      <div class="block checks">
+        <label><input id="showForces" type="checkbox" checked /> Forces [kN]</label>
+        <label><input id="showDeformed" type="checkbox" /> Deformed shape</label>
+        <label><input id="snapGrid" type="checkbox" checked /> Snap to grid</label>
+        <label>Grid size [m] <input id="gridSize" type="number" value="0.2" min="0.01" step="0.05" style="width:60px" /></label>
+      </div>
+      <div id="status"></div>
+    </aside>
+    <main class="canvasWrap">
+      <canvas id="canvas"></canvas>
+      <div class="hud" id="hud"></div>
+      <div class="hint">Press and drag to draw truss elements</div>
+    </main>
+    <div id="consolePanel">
+      <div id="consoleHeader"><span>Console</span><button id="consoleClear">Clear</button></div>
+      <div id="consoleLog"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
